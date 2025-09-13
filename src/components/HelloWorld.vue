@@ -2,15 +2,12 @@
   <div class="hello">
     <h1>Dashboard Financeiro</h1>
     <div class="input-group">
-      <input 
-        v-model="stockSymbol" 
-        placeholder="Digite o símbolo da ação (ex: AAPL, MSFT, PETR4.SA)" 
-      />
+      <input v-model="stockSymbol" placeholder="Digite o símbolo da ação (ex: AAPL, MSFT, PETR4.SA)" />
       <button @click="getStock">Buscar dados da ação</button>
     </div>
     <div v-if="loading">Carregando...</div>
     <div v-if="error" style="color: red;">{{ error }}</div>
-    <table v-if="stockTable.length">
+    <table v-if="stockTable.length" class="stock-table">
       <thead>
         <tr>
           <th>Data</th>
@@ -24,14 +21,20 @@
         </tr>
       </tbody>
     </table>
+    <div class="chart-wrapper" v-if="stockTable.length">
+      <StockChart :labels="stockTable.map(item => item.date).reverse()"
+        :prices="stockTable.map(item => Number(item.close)).reverse()" />
+    </div>
   </div>
 </template>
 
 <script>
 import { fetchStockTimeSeries } from '../services/alphaVantage';
+import StockChart from './StockChart';
 
 export default {
   name: 'HelloWorld',
+  components: { StockChart },
   data() {
     return {
       stockData: null,
@@ -49,7 +52,7 @@ export default {
         this.stockData = await fetchStockTimeSeries(this.stockSymbol);
         const timeSeries = this.stockData['Time Series (Daily)'] || {};
         this.stockTable = Object.entries(timeSeries)
-          .slice(0, 20)
+          .slice(0, 10)
           .map(([date, values]) => ({
             date,
             close: values['4. close'],
@@ -75,13 +78,15 @@ export default {
   padding: 24px;
   background: #f9f9f9;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
+
 .input-group {
   display: flex;
   gap: 8px;
   margin-bottom: 16px;
 }
+
 .input-group input {
   flex: 1;
   padding: 10px;
@@ -89,6 +94,7 @@ export default {
   border-radius: 4px 0 0 4px;
   font-size: 16px;
 }
+
 .input-group button {
   background: #42b983;
   color: white;
@@ -99,14 +105,24 @@ export default {
   font-size: 16px;
   transition: background 0.2s;
 }
+
 .input-group button:hover {
   background: #369870;
 }
+
 pre {
   background: #222;
   color: #fff;
   padding: 16px;
   border-radius: 4px;
   overflow-x: auto;
+}
+
+.stock-table {
+  margin-bottom: 32px;
+}
+
+.chart-wrapper {
+  margin-top: 16px;
 }
 </style>
