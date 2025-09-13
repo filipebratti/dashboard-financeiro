@@ -39,7 +39,7 @@ export default {
     return {
       stockData: null,
       stockTable: [],
-      stockSymbol: '',
+      stockSymbol: 'AAPL',
       loading: false,
       error: null,
     };
@@ -119,7 +119,36 @@ pre {
 }
 
 .stock-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 32px;
   margin-bottom: 32px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.stock-table th, .stock-table td {
+  padding: 10px 16px;
+}
+.stock-table th {
+  background: #f3f6f9;
+  color: #222;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid #e0e6ed;
+}
+.stock-table td {
+  border-bottom: 1px solid #f0f0f0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.stock-table td:first-child {
+  text-align: left;
+}
+.stock-table tr:last-child td {
+  border-bottom: none;
 }
 
 .chart-wrapper {
