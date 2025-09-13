@@ -4,7 +4,20 @@
     <button @click="getStock">Buscar dados da Apple (AAPL)</button>
     <div v-if="loading">Carregando...</div>
     <div v-if="error" style="color: red;">{{ error }}</div>
-    <pre v-if="stockData">{{ formatJson(stockData) }}</pre>
+    <table v-if="stockTable.length">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Preço de Fechamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item in stockTable" :key="item.date">
+          <td>{{ item.date }}</td>
+          <td>{{ item.close }}</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </template>
 
@@ -16,6 +29,7 @@ export default {
   data() {
     return {
       stockData: null,
+      stockTable: [],
       loading: false,
       error: null,
     };
@@ -26,8 +40,16 @@ export default {
       this.error = null;
       try {
         this.stockData = await fetchStockTimeSeries('AAPL');
+        const timeSeries = this.stockData['Time Series (Daily)'] || {};
+        this.stockTable = Object.entries(timeSeries)
+          .slice(0, 20)
+          .map(([date, values]) => ({
+            date,
+            close: values['4. close'],
+          }));
       } catch (e) {
         this.error = e.message;
+        this.stockTable = [];
       } finally {
         this.loading = false;
       }

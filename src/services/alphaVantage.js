@@ -10,3 +10,4 @@ export async function fetchStockTimeSeries(symbol) {
     const data = await response.json();
     return data;
 }
+
