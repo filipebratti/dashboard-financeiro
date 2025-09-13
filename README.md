@@ -1,24 +1,41 @@
-# dashboard-financeiro
+# Dashboard Financeiro com Vue.js
 
-## Project setup
-```
-npm install
-```
+Este projeto é um dashboard financeiro desenvolvido em Vue.js como parte dos meus estudos e prática de desenvolvimento front-end moderno.
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## Objetivo
+O objetivo principal é consumir dados de ações do mercado financeiro (via Alpha Vantage API), exibir informações relevantes em tabela e gráfico, e praticar boas práticas de arquitetura, componentização e integração com APIs.
 
-### Compiles and minifies for production
-```
-npm run build
-```
+## Funcionalidades
+- Busca de dados de ações por símbolo (ex: AAPL, MSFT, PETR4.SA)
+- Exibição dos preços de fechamento dos últimos dias em tabela estilizada
+- Visualização dos dados em gráfico de linha (Chart.js)
+- Interface responsiva e amigável
 
-### Lints and fixes files
-```
-npm run lint
-```
+## Tecnologias Utilizadas
+- [Vue.js 3](https://vuejs.org/)
+- [Chart.js](https://www.chartjs.org/) + [vue-chartjs](https://vue-chartjs.org/)
+- [Alpha Vantage API](https://www.alphavantage.co/)
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+## Como rodar o projeto
+1. Clone este repositório
+2. Instale as dependências:
+	```bash
+	npm install
+	```
+3. Crie um arquivo de serviço com sua chave da Alpha Vantage (veja `src/services/alphaVantage.js`)
+4. Rode o projeto:
+	```bash
+	npm run serve
+	```
+
+## Observações
+- Este projeto é para fins de estudo e prática. Não deve ser usado para decisões financeiras reais.
+- A API Alpha Vantage possui limites de requisições gratuitas.
+
+## Prints
+
+![alt text](public/image.png)
+
+---
+
+Feito com dedicação para aprendizado e portfólio.
