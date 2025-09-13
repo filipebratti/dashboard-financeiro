@@ -1,7 +1,13 @@
 <template>
   <div class="hello">
     <h1>Dashboard Financeiro</h1>
-    <button @click="getStock">Buscar dados da Apple (AAPL)</button>
+    <div class="input-group">
+      <input 
+        v-model="stockSymbol" 
+        placeholder="Digite o símbolo da ação (ex: AAPL, MSFT, PETR4.SA)" 
+      />
+      <button @click="getStock">Buscar dados da ação</button>
+    </div>
     <div v-if="loading">Carregando...</div>
     <div v-if="error" style="color: red;">{{ error }}</div>
     <table v-if="stockTable.length">
@@ -30,6 +36,7 @@ export default {
     return {
       stockData: null,
       stockTable: [],
+      stockSymbol: '',
       loading: false,
       error: null,
     };
@@ -39,7 +46,7 @@ export default {
       this.loading = true;
       this.error = null;
       try {
-        this.stockData = await fetchStockTimeSeries('AAPL');
+        this.stockData = await fetchStockTimeSeries(this.stockSymbol);
         const timeSeries = this.stockData['Time Series (Daily)'] || {};
         this.stockTable = Object.entries(timeSeries)
           .slice(0, 20)
@@ -70,16 +77,29 @@ export default {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
-button {
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.input-group input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  font-size: 16px;
+}
+.input-group button {
   background: #42b983;
   color: white;
   border: none;
   padding: 10px 20px;
-  border-radius: 4px;
+  border-radius: 0 4px 4px 0;
   cursor: pointer;
-  margin-bottom: 16px;
+  font-size: 16px;
+  transition: background 0.2s;
 }
-button:hover {
+.input-group button:hover {
   background: #369870;
 }
 pre {
